@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAKAR Exhibition</title>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--green:#284d41;--leaf:#e6efe9;--marigold:#e9a21b;--ink:#17241f}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 Mukta,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:'Rozha One',serif;font-weight:400;color:var(--green);line-height:1.2}
+h1{font-size:clamp(2.2rem,8vw,4rem);margin:8px 0}
+header,section,footer{padding:32px max(20px,calc(50% - 480px))}
+header{text-align:center}
+header img{width:170px}
+nav{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;background:var(--green);padding:12px;position:sticky;top:0}
+nav a{color:#fff;text-decoration:none}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.stall{border:2px solid var(--green);border-top:10px solid var(--marigold);padding:16px}
+.alt{background:var(--leaf)}
+input,button{font:inherit;padding:11px 14px;border:1px solid var(--green);border-radius:4px}
+input{width:100%;margin-bottom:10px}
+button{background:var(--green);color:#fff;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--marigold)}
+#login{max-width:420px;margin:auto}
+figure{margin:0}
+figure img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--leaf)}
+footer{background:var(--green);color:#fff;text-align:center}
+img{max-width:100%}
+input{min-width:0}
+.demo{background:var(--marigold);text-align:center;padding:6px 16px;font-weight:600;font-size:15px}
+dialog{border:2px solid var(--green);border-top:10px solid var(--marigold);width:min(94vw,460px);max-height:90vh;padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+#stalls{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin:12px 0}
+#stalls button{background:#fff;color:var(--green);padding:8px 0}
+#stalls button[aria-pressed=true]{background:var(--marigold);color:var(--ink)}
+#stalls button:disabled{background:var(--leaf);text-decoration:line-through}
+.plain{background:#fff;color:var(--green)}
+section{scroll-margin-top:56px}
+</style>
+</head>
+<body>
+<div class="demo">Demo website: events, prices and bookings are sample data. No payment is taken.</div>
+<nav><a href="#account">Login</a><a href="#upcoming">Upcoming exhibitions</a><a href="#past">Past events</a></nav>
+<header>
+  <img src="logo.jpg" alt="साकार logo">
+  <h1>SAKAR Exhibition</h1>
+  <p>Book your stall slot for our upcoming exhibitions.</p>
+</header>
+
+<section id="account" class="alt">
+  <form id="login">
+    <h2>Login to book</h2>
+    <p>Demo login: enter any sample details. Nothing is sent or verified.</p>
+    <input name="name" placeholder="Full name" aria-label="Full name" required>
+    <input name="phone" placeholder="10-digit mobile" aria-label="Mobile" pattern="[6-9][0-9]{9}" required>
+    <input name="email" type="email" placeholder="Email" aria-label="Email" required>
+    <input name="city" placeholder="Your location, e.g. Lalbaug" aria-label="Location" required>
+    <button>Login</button>
+    <button type="button" class="plain" id="fill">Use sample details</button>
+    <p id="who" role="status"></p>
+  </form>
+</section>
+
+<section id="upcoming"><h2>Upcoming exhibitions</h2><div class="grid" id="events"></div></section>
+<section id="past" class="alt"><h2>Past successful events</h2><div class="grid" id="gallery"></div></section>
+<footer>SAKAR Exhibition. Contact details coming soon.</footer>
+
+<dialog id="book" aria-labelledby="bt">
+  <div id="pick"><h2 id="bt"></h2><p id="info"></p><div id="stalls"></div>
+  <p id="sum" role="status"></p><button id="confirm">Confirm demo booking</button> <button class="plain close">Cancel</button></div>
+  <div id="done" hidden><h2>Booking confirmed</h2><p id="msg"></p><button class="close">Done</button></div>
+</dialog>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
